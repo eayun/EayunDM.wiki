@@ -631,3 +631,8 @@
           "updated" : "2014-07-15T09:15:42.683+0000"
         } ]
         ```
+
+## 分析说明
+1. 类似创建 content 和 product 之类的操作都只需要做一次，就可以分配到不同的 owner 与 environment 中了
+2. subscription/pool 中只有 product 信息，product 中包含 content，content 发布到 environment 中，consumer 也必须注册到某个 environment 中，是否是通过 consumer 所在的 environment 中所包含的  content 来确定哪个 pool 能给该 consumer 消费的呢
+3. 客户端能做的事情其实就只有注册和获得证书，其它的都应该是管理员来完成的，我们需要这么一个工具
