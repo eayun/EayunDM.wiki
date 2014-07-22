@@ -33,16 +33,12 @@
  * consumer， 是消费者，可以是组织机构里的一台机器，消费对象是 entitlement
  * entitlement，对某一 content 的使用授权的单位，用于被 consumer 消费。
  * subscription，在组织机构范围内对某一个产品（product）的订阅（购买），包含了订阅的期限，数量。
- * pool，在一定程度上就是 subscription，与 subscription 的不同之处之一是它的 quantity 可能被其他因素影响（TODO），该池被组织机构内的 consumer 消费。
+ * pool，分为以下几种：
+  * normal pool：在一定程度上就是 subscription，与 subscription 的不同之处之一是它的 quantity 可能被其他因素影响（TODO），该池被组织机构内的 consumer 消费。、
+  * TODO
  * environment，关联了多个 consumer，便于管理多个 consumer 的 entitlement，在需要给某一群 consumer 发布 content 时很有用。
 * 一些重要的过程
- * promote content to environment：对应的是
-
-      ```java
-      @POST
-      @Path("/{env_id}/content")
-      ```
-      所标注的方法，该动作会将所有注册到该 environment 的 consumer 的 entitlement cert 列表中添加该 content 的 entitlement cert，但不会消费它。且该过程是一个异步任务，即该请求会在 candlepin 后台创建一个 quartz 任务用于对该 environment 生成 content 的 certificate。
+ * promote content to environment：对应的是```EnvironmentResource:promoteContent(...)```，该动作会将所有注册到该 environment 的 consumer 的 entitlement cert 列表中添加该 content 的 entitlement cert，但不会消费它。且该过程是一个异步任务，即该请求会在 candlepin 后台创建一个 quartz 任务用于对该 environment 生成 content 的 certificate。
  * bind entitlement to owner：对应
 
       ```java
