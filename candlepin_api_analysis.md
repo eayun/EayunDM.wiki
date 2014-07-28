@@ -631,8 +631,117 @@
           "updated" : "2014-07-15T09:15:42.683+0000"
         } ]
         ```
+19. 创建一个用户
+    * POST /users
+    * DATA
+
+        ```json
+        {
+          "username": "mazhe",
+          "hashedPassword": "f7424d4cf596dab4082ea90bcfc4f53c3bb978f0", <- 经过处理的密码
+          "superAdmin": false
+        }
+        ```
+    * Response
+
+        ```json
+        {
+          "id" : "ff8080814767b21d014767d455cd0006",
+          "username" : "mazhe",
+          "hashedPassword" : "f7424d4cf596dab4082ea90bcfc4f53c3bb978f0",
+          "superAdmin" : false,
+          "created" : "2014-07-24T10:04:34.637+0000",
+          "updated" : "2014-07-24T10:04:34.637+0000"
+        }
+        ```
+20. 创建一个角色
+    * POST /roles
+    * DATA
+
+        ```json
+        {"name": "roletest"}
+        ```
+    * Response
+
+        ```json
+        {
+          "id" : "ff8080814767b21d014767d84c200007",
+          "users" : [ ],
+          "permissions" : [ ],
+          "name" : "roletest",
+          "href" : "/roles/ff8080814767b21d014767d84c200007",
+          "created" : "2014-07-24T10:08:54.304+0000",
+          "updated" : "2014-07-24T10:08:54.304+0000"
+        }
+        ```
+21. 将用户加入角色中
+    * POST /roles/ff8080814767b21d014767d84c200007/users/mazhe
+    * DATA 为空("")
+    * Response
+
+        ```json
+        {
+          "id" : "ff8080814767b21d014767d84c200007",
+          "users" : [ {
+            "id" : "ff8080814767b21d014767d455cd0006",
+            "username" : "mazhe",
+            "hashedPassword" : "f7424d4cf596dab4082ea90bcfc4f53c3bb978f0",
+            "superAdmin" : false,
+            "created" : "2014-07-24T10:04:34.637+0000",
+            "updated" : "2014-07-24T10:04:34.637+0000"
+          } ],
+          "permissions" : [ ],
+          "name" : "roletest",
+          "href" : "/roles/ff8080814767b21d014767d84c200007",
+          "created" : "2014-07-24T10:08:54.304+0000",
+          "updated" : "2014-07-24T10:08:54.304+0000"
+        }
+        ```
+22. 加入 permission 到角色中
+    * POST /roles/ff8080814767b21d014767d84c20007/permissions
+    * DATA
+
+        ```json
+        {
+          "owner": "third",  <- 对应的 owner
+          "type": "OWNER", <- 类型
+          "access": "ALL" <- 权限
+        }
+        ```
+    * Response
+
+        ```json
+        {
+          "id" : "ff8080814767b21d014767d84c200007",
+          "users" : [ {
+            "id" : "ff8080814767b21d014767d455cd0006",
+            "username" : "mazhe",
+            "hashedPassword" : "f7424d4cf596dab4082ea90bcfc4f53c3bb978f0",
+            "superAdmin" : false,
+            "created" : "2014-07-24T10:04:34.637+0000",
+            "updated" : "2014-07-24T10:04:34.637+0000"
+          } ],
+          "permissions" : [ {
+            "id" : "ff8080814767b21d014767ddd5f10008",
+            "owner" : {
+              "id" : "ff8080814719fc4d01473a44d1080074",
+              "key" : "third",
+              "displayName" : "Third",
+              "href" : "/owners/third"
+            },
+            "access" : "ALL",
+            "type" : "OWNER",
+            "created" : "2014-07-24T10:14:57.265+0000",
+            "updated" : "2014-07-24T10:14:57.265+0000"
+          } ],
+          "name" : "roletest",
+          "href" : "/roles/ff8080814767b21d014767d84c200007",
+          "created" : "2014-07-24T10:08:54.304+0000",
+          "updated" : "2014-07-24T10:08:54.304+0000"
+        }
+        ```
 
 ## 分析说明
 1. 类似创建 content 和 product 之类的操作都只需要做一次，就可以分配到不同的 owner 与 environment 中了
 2. subscription/pool 中只有 product 信息，product 中包含 content，content 发布到 environment 中，consumer 也必须注册到某个 environment 中，是否是通过 consumer 所在的 environment 中所包含的  content 来确定哪个 pool 能给该 consumer 消费的呢
-3. 客户端能做的事情其实就只有注册和获得证书，其它的都应该是管理员来完成的，我们需要这么一个工具
+3. 客户端能做的事情其实就只有注册和获得证书，其它的都应该是管理员来完成的，我们需要这么一个工具CREATED
