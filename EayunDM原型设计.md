@@ -36,11 +36,14 @@
  
 ![online product](http://img5.douban.com/view/status/raw/public/bf39f1a9b322879.jpg)
      
-     建立仓库的界面：
+  建立仓库的界面：
 
- 
+![create repoistries](http://img3.douban.com/view/status/raw/public/ec0c74a2ea9bc3a.jpg) 
   
   2. 最终用户购买的是离线模式：
+
+
+
 ### 关于商务经理可操作项
 
 
