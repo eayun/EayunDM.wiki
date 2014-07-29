@@ -50,12 +50,15 @@
  ![add iso url](http://img3.douban.com/view/status/raw/public/d793ccf21c8d2fa.jpg)
 
 ### 关于商务经理可操作项
+  商务主要的其实是控制，颁发授权，以证书的形式：
+
+![business create new customer](http://img3.douban.com/view/status/raw/public/ffccc1423edc36c.jpg)
 
 
 ### 关于技术支持可操作项
+  这个可能更多的是用于以接口的方式抛出到技术支持那边的ticket系统，当然在这里查看也没有什么问题。
 
-
-
+ ![support & service](http://img3.douban.com/view/status/raw/public/9550aa28cd9dd24.jpg)
 
 
 ***
