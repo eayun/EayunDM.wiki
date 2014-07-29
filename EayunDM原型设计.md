@@ -23,18 +23,28 @@
 
 ![new user add](http://img5.douban.com/view/status/raw/public/9721b4d9c563a29.jpg)
   
-  2. 用户角色详细信息
+  2. 用户角色详细信息(亦可作为用户的profile)
 
-  
+  ![user detail](http://img5.douban.com/view/status/raw/public/661f3800cfc9cd9.jpg)
 
   3. 为用户赋予角色
 
 ![role add](http://img3.douban.com/view/status/raw/public/a2c735e315316eb.jpg) 
  
+### 关于产品经理可操作项
+  1. 最终用户购买的是在线模式：
+ 
+![online product](http://img5.douban.com/view/status/raw/public/bf39f1a9b322879.jpg)
+     
+     建立仓库的界面：
+
+ 
+  
+  2. 最终用户购买的是离线模式：
+### 关于商务经理可操作项
 
 
-
-
+### 关于技术支持可操作项
 
 
 
@@ -42,3 +52,8 @@
 
 
 # subscription manager 增强功能
+  离线模式下，sm需要根据自身收集的信息，和拿到的证书做比较，然后搞一些小动作。。
+ ## 离线模式下需要对用户的使用
+ 1. 过期
+ 2. cpu/mem和上报的不一致
+ 3. 切换到其它机器
