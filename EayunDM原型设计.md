@@ -36,13 +36,18 @@
  
 ![online product](http://img5.douban.com/view/status/raw/public/bf39f1a9b322879.jpg)
      
-  建立仓库的界面：
+ 建立仓库的界面：
 
 ![create repoistries](http://img3.douban.com/view/status/raw/public/ec0c74a2ea9bc3a.jpg) 
   
   2. 最终用户购买的是离线模式：
+     离线模式其实就是发布一个介质，通常是一个iso文件。
 
+  ![offline new product](http://img3.douban.com/view/status/raw/public/6258efd813d6891.jpg)
+ 
+ 添加iso的界面：
 
+ ![add iso url](http://img3.douban.com/view/status/raw/public/d793ccf21c8d2fa.jpg)
 
 ### 关于商务经理可操作项
 
@@ -52,6 +57,8 @@
 
 
 
+
+***
 
 
 # subscription manager 增强功能
