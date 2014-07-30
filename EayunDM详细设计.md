@@ -12,7 +12,7 @@
  * actions 表：定义了系统中所有的操作
 
    |id|name|desc|
-   ---|---
+   ---|---|---
  * roles_actions 表：描述了什么角色能够允许什么样的操作
 
    |role_id|action_id|
