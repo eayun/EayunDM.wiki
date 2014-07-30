@@ -12,4 +12,4 @@ Welcome to the eayunDM wiki!
 * [Candlepin 代码分析](candlepin_code_analysis)
 
 ## subscription manager
-* [[ subscription manager 安装 配置 使用]]
+* [[ Subscription Manager 安装 配置 使用]]
