@@ -60,6 +60,9 @@
 
  ![support & service](http://img3.douban.com/view/status/raw/public/9550aa28cd9dd24.jpg)
 
+### 决策者
+  这个更多的是给公司的商务高层看的数据报表，由于candlepin的项目中有一个子项目[gutterball](https://github.com/candlepin/gutterball) 实现了类似的想法，在研究清楚这个项目的具体工作之后，我们再决定下一步，不负责任的推测的话，应该需要做一些数据可视化的东西。
+
 
 ***
 
