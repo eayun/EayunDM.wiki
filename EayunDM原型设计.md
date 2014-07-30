@@ -31,7 +31,7 @@
 
 ![role add](http://img3.douban.com/view/status/raw/public/a2c735e315316eb.jpg) 
  
-### 关于产品经理可操作项
+## 关于产品经理可操作项
   1. 最终用户购买的是在线模式：
  
 ![online product](http://img5.douban.com/view/status/raw/public/bf39f1a9b322879.jpg)
@@ -49,18 +49,18 @@
 
  ![add iso url](http://img3.douban.com/view/status/raw/public/d793ccf21c8d2fa.jpg)
 
-### 关于商务经理可操作项
+## 关于商务经理可操作项
   商务主要的其实是控制，颁发授权，以证书的形式：
 
 ![business create new customer](http://img3.douban.com/view/status/raw/public/ffccc1423edc36c.jpg)
 
 
-### 关于技术支持可操作项
+## 关于技术支持可操作项
   这个可能更多的是用于以接口的方式抛出到技术支持那边的ticket系统，当然在这里查看也没有什么问题。
 
  ![support & service](http://img3.douban.com/view/status/raw/public/9550aa28cd9dd24.jpg)
 
-### 决策者
+## 决策者
   这个更多的是给公司的商务高层看的数据报表，由于candlepin的项目中有一个子项目[gutterball](https://github.com/candlepin/gutterball) 实现了类似的想法，在研究清楚这个项目的具体工作之后，我们再决定下一步，不负责任的推测的话，应该需要做一些数据可视化的东西。
 
 
