@@ -142,6 +142,11 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
 
 * * *
 
+##### **附加：**启动rhsmcertd服务,该服务用于entitlement证书的定期更新（该服务默认未启动，但是设置了服务随系统启动，因此不管是否执行该步骤，在系统下次重启时，该服务都会自动启动
+* `# service rhsmcertd start`
+
+* * *
+
 * 下面是一些subscription-manager命令的其它用法
 
 ##### （12）查看系统信息
