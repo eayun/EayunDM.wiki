@@ -1,4 +1,4 @@
-subscription-manager是Linux系统中的一款订阅管理工具。
+subscription-manager可以为用户提供一些程序和库，用来管理来自于Candlepin的订阅和YUM源仓库。
 ### 一、安装
 ##### （1）配置YUM源
 * CentOS源（可挂载本地iso镜像到系统中或使用网络上的源）
