@@ -10,3 +10,6 @@ Welcome to the eayunDM wiki!
 ## Candlepin
 * [Candlepin API 简单分析](candlepin_api_analysis)
 * [Candlepin 代码分析](candlepin_code_analysis)
+
+## subscription manager
+* [[ subscription manager 安装 配置 使用]]
