@@ -3,6 +3,7 @@ Welcome to the eayunDM wiki!
 ## 需求分析
 * [[ EayunDM需求分析 ]]
 * [[ EayunDM原型设计 ]]
+* [[ EayunDM详细设计 ]]
 
 ## Pulp
 * [[ Pulp 特性： Protected Repos ]]
