@@ -22,3 +22,14 @@
    |id|role_id|user_id|resource_id|
    ---|---|---|---
    ||||代表了各种资源的id，如 consumer，owner，product|
+
+## 业务逻辑
+
+* 产品经理可操作项
+ * 在线模式：
+  * 向 candlepin 添加 product，content，然后将他们关联
+ * 离线模式
+* 商务经理可操作项
+ * 添加 owner，向 owner 添加 product 的 subscription，为 consumer 添加 subscription（pool） 的 entitlement
+* 技术支持可操作项
+ * 能够查询出 owner，consumer，subscription
