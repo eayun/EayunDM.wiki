@@ -190,7 +190,7 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
           subscription-manager: 1.10.14-7.el7
           python-rhsm: 1.10.12-2.el7
 
-##### （15）从系统中删除订阅（此处的--serial指定的是所消耗的订阅的序列号，可使用第（5）步的命令获得）
+##### （15）从系统中删除订阅（此处的--serial指定的是所消耗的订阅的序列号，可使用第（5）步的命令获得。当用户取消订阅后，对应的池的consumed数量会减少）
 * `# subscription-manager remove --serial=4961474328944083605`
 
           成功从该服务器中删除的序列号：
