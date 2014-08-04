@@ -83,10 +83,10 @@
     [SYSTEM_ID]代表整个系统，产生的效果就是该用户能在全局范围内新建用户。
 
 ## 业务逻辑
-* 系统中最初将有 4 种角色：产品经理，商务经理，实施工程师，部署工程师
+* 系统中最初将有 6 种角色：产品经理，商务经理，实施工程师，部署工程师，研发部，超级用户
     * 产品经理可操作项
         * 当有新的产品发布时，向 candlepin 添加 product，用于记录产品商务层面的信息
-        * 给 product 添加 content，来添加该产品所对应的软件实体
+        * 将所需的 content 关联到 product
     * 商务经理可操作项
         * 当有新的客户购买产品，则添加 owner
         * 根据客户购买产品（合同）的具体的量，向 owner 添加 product 的 subscription，并创建该 subscription 的 pool
@@ -98,3 +98,7 @@
         * 能够查询出对应 owner 的 activation key，以及每个 key 所绑定的 pool
         * 客户机器为在线状态时，实施工程师利用 subscription-manager 和 所需的 activation key，访问 candlepin 以注册 consumer 并且生成 entitlement
         * [draft]客户机器为离线状态时，实施工程师需要将客户的机器信息通过 DM 的某个界面手动注册 consumer 以获得客户机器的信息
+    * 研发部可操作项
+        * 添加 content，以添加该产品所对应的软件实体信息
+    * 超级用户可操作项
+        * 任何操作
