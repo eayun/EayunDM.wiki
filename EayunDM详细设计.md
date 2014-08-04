@@ -44,51 +44,57 @@
 ## 关于用户与权限部分的详细设计
 
 * 数据库结构如下：（设计参考了 ovirt 的用户权限的数据库设计思想）
- * users 表：包括了用户的信息
+    * users 表：包括了用户的信息
 
-   |id|username|email|password|
-   ---|---|---|---
- * roles 表：包括了系统内所有的角色
+    |id|username|email|password|
+    ---|---|---|---
+    * roles 表：包括了系统内所有的角色
 
-   |id|name|desc|
-   ---|---|---
- * actions 表：定义了系统中所有的操作
+    |id|name|desc|
+    ---|---|---
+    * actions 表：定义了系统中所有的操作
 
-   |id|name|desc|
-   ---|---|---
- * roles_actions 表：描述了什么角色能够允许什么样的操作
+    |id|name|desc|
+    ---|---|---
+    * roles_actions 表：描述了什么角色能够允许什么样的操作
 
-   |role_id|action_id|
-   ---|---
- * permissions 表：定义了给什么用户在什么资源下分配什么角色
+    |role_id|action_id|
+    ---|---
+    * permissions 表：定义了给什么用户在什么资源下分配什么角色
 
-   |id|role_id|user_id|resource_id|
-   ---|---|---|---
-   ||||代表了各种资源的id，如 consumer，owner，product|
+    |id|role_id|user_id|resource_id|
+    ---|---|---|---
+    ||||代表了各种资源的id，如 consumer，owner，product|
 
 * 示例：需要一个用户，该用户有新建用户的权限
- * 首先需要在 actions 表里添加一行数据，如
+    * 首先需要在 actions 表里添加一行数据，如
 
-      |[ACTION_ID]|CREATE_USER|action to create a new user|
-      ---|---|---
-   代表了新建用户这个操作
- * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_actions 表添加一行数据：
+    |[ACTION_ID]|CREATE_USER|action to create a new user|
+    ---|---|---
+    代表了新建用户这个操作
+    * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_actions 表添加一行数据：
 
-      |[ROLE_ID]|[ACTION_ID]|
-      ---|---
- * 然后将该角色与某一用户相关联（前提是该用户 USER_ID 已存在），通过向 permissions 表添加一行数据：
+    |[ROLE_ID]|[ACTION_ID]|
+    ---|---
+    * 然后将该角色与某一用户相关联（前提是该用户 USER_ID 已存在），通过向 permissions 表添加一行数据：
 
-      |[GUID]|[ROLE_ID]|[USER_ID]|[SYSTEM_ID]|
-      ---|---|---|---
-   [SYSTEM_ID]代表整个系统，产生的效果就是该用户能在全局范围内新建用户。
+    |[GUID]|[ROLE_ID]|[USER_ID]|[SYSTEM_ID]|
+    ---|---|---|---
+    [SYSTEM_ID]代表整个系统，产生的效果就是该用户能在全局范围内新建用户。
 
 ## 业务逻辑
-
-* 产品经理可操作项
- * 在线模式：
-   * 向 candlepin 添加 product，content，然后将他们关联
- * 离线模式
-* 商务经理可操作项
- * 添加 owner，向 owner 添加 product 的 subscription，为 consumer 添加 subscription（pool） 的 entitlement
-* 技术支持可操作项
- * 能够查询出 owner，consumer，subscription
+* 系统中最初将有 4 种角色：产品经理，商务经理，实施工程师，部署工程师
+    * 产品经理可操作项
+        * 当有新的产品发布时，向 candlepin 添加 product，用于记录产品商务层面的信息
+        * 给 product 添加 content，来添加该产品所对应的软件实体
+    * 商务经理可操作项
+        * 当有新的客户购买产品，则添加 owner
+        * 根据客户购买产品（合同）的具体的量，向 owner 添加 product 的 subscription，并创建该 subscription 的 pool
+        * 为 owner 创建 activation key，并将该 key 与 所需的 pool 绑定，用于实施工程师注册 consumer
+    * 技术支持可操作项
+        * 当用户出现问题，技术支持能够查询出对应 owner 下的 consumer 信息，包括它的 entitlement，installed product，etc
+    * 实施工程师可操作项
+        * 能够查询出 pool 信息
+        * 能够查询出对应 owner 的 activation key，以及每个 key 所绑定的 pool
+        * 客户机器为在线状态时，实施工程师利用 subscription-manager 和 所需的 activation key，访问 candlepin 以注册 consumer 并且生成 entitlement
+        * [draft]客户机器为离线状态时，实施工程师需要将客户的机器信息通过 DM 的某个界面手动注册 consumer 以获得客户机器的信息
