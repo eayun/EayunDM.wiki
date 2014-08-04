@@ -740,6 +740,146 @@
           "updated" : "2014-07-24T10:08:54.304+0000"
         }
         ```
+23. 为owner创建一个activation_key
+    * POST /owners/first/activation_keys
+    * DATA
+
+        ```json
+        {
+          "name": "test_activation_keys"
+        }
+        ```
+    * Response
+
+        ```json
+        {
+          "id" : "40288269476baff101479f0a22c80135",
+          "name" : "test_activation_keys",
+          "owner" : {
+            "id" : "40288269476baff101476c22c33d0000",
+            "key" : "first",
+            "displayName" : "First",
+            "href" : "/owners/first"
+          },
+          "pools" : [ ],
+          "contentOverrides" : [ ],
+          "releaseVer" : {
+            "releaseVer" : null
+          },
+          "serviceLevel" : null,
+          "created" : "2014-08-04T03:22:27.400+0000",
+          "updated" : "2014-08-04T03:22:27.400+0000"
+        }
+        ```
+24. 查询owner下可用的pool
+    * GET /owners/testowner/pools
+    * Response
+
+        ```json
+        [ {
+          "id" : "40288269476baff101476c2685da0004",
+          "owner" : {
+            "id" : "40288269476baff101476c22c33d0000",
+            "key" : "first",
+            "displayName" : "First",
+            "href" : "/owners/first"
+          },
+          "activeSubscription" : true,
+          "sourceEntitlement" : null,
+          "quantity" : 20,
+          "startDate" : "2014-07-25T00:00:00.000+0000",
+          "endDate" : "2014-12-31T00:00:00.000+0000",
+          "productId" : "1406268596980",
+          "derivedProductId" : null,
+          "providedProducts" : [ ],
+          "derivedProvidedProducts" : [ ],
+          "attributes" : [ ],
+          "productAttributes" : [ {
+            "id" : "40288269476baff101476c2685db0005",
+            "name" : "arch",
+            "value" : "ALL",
+            "productId" : "1406268596980",
+            "created" : "2014-07-25T06:12:49.755+0000",
+            "updated" : "2014-07-25T06:12:49.755+0000"
+          } ],
+          "derivedProductAttributes" : [ ],
+          "restrictedToUsername" : null,
+          "contractNumber" : "100001",
+          "accountNumber" : null,
+          "orderNumber" : null,
+          "consumed" : 5,
+          "exported" : 0,
+          "productName" : "EayunOS",
+          "derivedProductName" : null,
+          "branding" : [ ],
+          "calculatedAttributes" : null,
+          "type" : "NORMAL",
+          "stacked" : false,
+          "stackId" : null,
+          "href" : "/pools/40288269476baff101476c2685da0004",
+          "created" : "2014-07-25T06:12:49.754+0000",
+          "updated" : "2014-07-25T06:12:49.754+0000",
+          "sourceStackId" : null,
+          "subscriptionId" : "40288269476baff101476c260cae0003",
+          "sourceConsumer" : null,
+          "subscriptionSubKey" : "master"
+        } ]
+        ```
+25. 添加一个池到activationkey中
+    * POST /activation_keys/40288269476baff101479f0a22c80135/pools/40288269476baff101476c2685da0004
+    * DATA 为空("")
+    * Response
+
+        ```json
+        {
+          "id" : "40288269476baff101476c2685da0004",
+          "owner" : {
+            "id" : "40288269476baff101476c22c33d0000",
+            "key" : "first",
+            "displayName" : "First",
+            "href" : "/owners/first"
+          },
+          "activeSubscription" : true,
+          "sourceEntitlement" : null,
+          "quantity" : 20,
+          "startDate" : "2014-07-25T00:00:00.000+0000",
+          "endDate" : "2014-12-31T00:00:00.000+0000",
+          "productId" : "1406268596980",
+          "derivedProductId" : null,
+          "providedProducts" : [ ],
+          "derivedProvidedProducts" : [ ],
+          "attributes" : [ ],
+          "productAttributes" : [ {
+            "id" : "40288269476baff101476c2685db0005",
+            "name" : "arch",
+            "value" : "ALL",
+            "productId" : "1406268596980",
+            "created" : "2014-07-25T06:12:49.755+0000",
+            "updated" : "2014-07-25T06:12:49.755+0000"
+          } ],
+          "derivedProductAttributes" : [ ],
+          "restrictedToUsername" : null,
+          "contractNumber" : "100001",
+          "accountNumber" : null,
+          "orderNumber" : null,
+          "consumed" : 5,
+          "exported" : 0,
+          "productName" : "EayunOS",
+          "derivedProductName" : null,
+          "branding" : [ ],
+          "calculatedAttributes" : null,
+          "type" : "NORMAL",
+          "stacked" : false,
+          "stackId" : null,
+          "href" : "/pools/40288269476baff101476c2685da0004",
+          "created" : "2014-07-25T06:12:49.754+0000",
+          "updated" : "2014-07-25T06:12:49.754+0000",
+          "sourceStackId" : null,
+          "subscriptionId" : "40288269476baff101476c260cae0003",
+          "sourceConsumer" : null,
+          "subscriptionSubKey" : "master"
+        }
+        ```
 
 ## 分析说明
 1. 类似创建 content 和 product 之类的操作都只需要做一次，就可以分配到不同的 owner 与 environment 中了
