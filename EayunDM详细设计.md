@@ -210,11 +210,22 @@
 * 系统中最初将有 6 种角色：产品经理，商务经理，技术支持，实施工程师，研发部，超级用户
     * 产品经理可操作项
         * 当有新的产品发布时，向 candlepin 添加 product，用于记录产品商务层面的信息
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/product.png)
         * 将所需的 content 关联到 product
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/contentProduct.png)
     * 商务经理可操作项
-        * 当有新的客户购买产品，则添加 owner
-        * 根据客户购买产品（合同）的具体的量，向 owner 添加 product 的 subscription，并创建该 subscription 的 pool
+        * 当有新的客户购买产品，则添加 owner(客户)
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/owner.png)
+        * 根据客户购买产品（合同）的具体的量，向 owner 添加 product 的 subscription，并创建该 subscription 的 pool（DM 或 candlepin 自动创建，目前可以一个 subscription 对应一个 pool）
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/subscription.png)
         * 为 owner 创建 activation key，并将该 key 与 所需的 pool 绑定，用于实施工程师注册 consumer
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/ownerDetail.png)
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/key.png)
     * 技术支持可操作项
         * 当用户出现问题，技术支持能够查询出对应 owner 下的 consumer 信息，包括它的 entitlement，installed product，etc
     * 实施工程师可操作项
@@ -224,5 +235,7 @@
         * [draft]客户机器为离线状态时，实施工程师需要将客户的机器信息通过 DM 的某个界面手动注册 consumer 以获得客户机器的信息
     * 研发部可操作项
         * 添加 content，以添加该产品所对应的软件实体信息
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/content.png)
     * 超级用户可操作项
         * 任何操作
