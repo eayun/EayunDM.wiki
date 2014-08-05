@@ -69,6 +69,12 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
 
           成功附加一个订阅：EayunOS
 
+* * *
+
+* （1）--（4）步操作使用用户名/密码注册，手动附加订阅。我们还有另外一种方式来完成以上操作——通过activationkey进行注册，具体操作方法见第（17）步。
+
+* * *
+
 ##### （5）列出这个系统消耗的订阅（可以查看上一步所附加的订阅的详细信息）
 * `# subscription-manager list --consumed`
 
@@ -201,3 +207,9 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
 * `# subscription-manager unregister`
 
           系统已经被取消注册。
+
+* * *
+##### （17）通过activationkey进行注册
+* `# subscription-manager register --activationkey=test_activation_keys --org=testowner`
+
+          已经使用 ID 686fb4b0-b756-43f4-bb7d-22d53d5a5957 注册该系统
