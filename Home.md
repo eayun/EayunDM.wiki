@@ -15,7 +15,7 @@ Welcome to the eayunDM wiki!
 
 ## Subscription Manager
 * [[ subscription-manager 安装 配置 使用 ]]
-* [修改或自定义客户主机facts信息](使用subscription manager 修改或自定义客户主机facts信息) 
+* [修改或自定义客户主机facts信息](修改或自定义客户主机facts信息) 
 
 ## 头脑风暴
 * [[头脑风暴]]
