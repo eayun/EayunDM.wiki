@@ -245,20 +245,18 @@
         * 当有新的客户购买产品，则添加 owner(客户)
 
           ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/owner.png)
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/ownerDetail.png)
         * 根据客户购买产品（合同）的具体的量，向 owner 添加 product 的 subscription，并创建该 subscription 的 pool（DM 或 candlepin 自动创建，目前可以一个 subscription 对应一个 pool）
 
           ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/subscription.png)
-        * 为 owner 创建 activation key，并将该 key 与 所需的 pool 绑定，用于实施工程师注册 consumer
-
-          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/ownerDetail.png)
-          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/key.png)
     * 技术支持可操作项
         * 当用户出现问题，技术支持能够查询出对应 owner 下的 consumer 信息，包括它的 entitlement，installed product，etc
+
+          ![](https://github.com/walteryang47/walteryang47.github.io/blob/master/tmpimg/consumer.png)
     * 实施工程师可操作项
         * 能够查询出 pool 信息
         * 能够查询出对应 owner 的 activation key，以及每个 key 所绑定的 pool
-        * 客户机器为在线状态时，实施工程师利用 subscription-manager 和 所需的 activation key，访问 candlepin 以注册 consumer 并且生成 entitlement
-        * [draft]客户机器为离线状态时，实施工程师需要将客户的机器信息通过 DM 的某个界面手动注册 consumer 以获得客户机器的信息
+        * 实施工程师利用 subscription-manager 和 所需的用户名密码，访问 candlepin 以注册 consumer
     * 研发部可操作项
         * 添加 content，以添加该产品所对应的软件实体信息
 
