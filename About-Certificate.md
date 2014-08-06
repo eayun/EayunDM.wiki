@@ -1,3 +1,7 @@
+* * *
+Candlepin中一共用到四个证书：Identity Certificate、Subscription Certificate、Product Certificate、CA Certificate。下面简单介绍下这四个证书。
+* * *
+
 #### Identity Certificate:
 * 描述：用于在订阅服务器上标示一个客户系统。它包含了一个当客户系统注册时分配给客户系统的唯一ID。这个证书是在注册时由订阅服务器生成的，同时被安装到客户系统中。
 * 默认存放位置：/etc/pki/consumer
