@@ -232,6 +232,19 @@
     [SYSTEM_ID]代表整个系统，产生的效果就是该用户能在全局范围内新建用户。
 
 ## 业务逻辑
+* 基本流程(最小化调用 API 的请求数据)
+    * 产品经理创建 product：
+
+          '''POST /products {"name":"randomProduct","attributes":[]}'''
+    * 产品经理创建 owner：
+
+          '''POST /owners {"key":"randomOwner","displayName":"randomName"}'''
+    * 产品经理为owner创建product的subscription：
+
+          '''POST /owners/randomOwner/subscriptions {"product":{"id":"1407413186647"},"quantity":"-1","startDate": "2014-07-15","endDate": "2014-12-31"}'''
+    * 为subscription生成pool：
+
+          '''POST '''
 * 设计的 UI 暂只关注内容，不关注样式，而且会经常改动
 * 系统中最初将有 6 种角色：产品经理，商务经理，技术支持，实施工程师，研发部，超级用户
     * 产品经理可操作项
