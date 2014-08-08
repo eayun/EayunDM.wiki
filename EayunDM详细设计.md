@@ -254,16 +254,16 @@
     * 产品经理创建 product：
 
           '''POST /products {"name":"randomProduct","attributes":[]}'''
-    * 产品经理创建 owner：
+    * 商务经理创建 owner：
 
           '''POST /owners {"key":"randomOwner","displayName":"randomName"}'''
-    * 产品经理为owner创建product的subscription：
+    * 商务经理为owner创建product的subscription：
 
           '''POST /owners/randomOwner/subscriptions {"product":{"id":"1407413186647"},"quantity":"-1","startDate": "2014-07-15","endDate": "2014-12-31"}'''
-    * 为subscription生成pool：
-
-          '''POST '''
     * 实施工程师创建 consumer
+
+          '''POST /consumers?owner=randomOwner {"name":"randomConsumer","type":"system","facts":{}}'''
+    * 消费 subscription
 
           '''POST '''
 * 设计的 UI 暂只关注内容，不关注样式，而且会经常改动
