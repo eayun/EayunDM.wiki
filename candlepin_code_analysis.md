@@ -40,3 +40,21 @@
 * 一些重要的过程
  * promote content to environment：对应的是```EnvironmentResource -> promoteContent(...)```，该动作会将该 environment 中所有已经存在的与要发布的 content 有关的 entitlement （environment -> entitlement -> product -> content == promote content） 重新生成一遍。该请求会在 candlepin 后台创建一个 quartz 任务用于重新生成 entitlement。
  * bind entitlement to owner：对应```ConsumerResource -> bind(...)```该动作会使 consumer 消费（entitle）pool 资源。消费的形式为消耗 pool 中的 quantity，具体的消费计算策略见后。如果 quantity 没有超过，消费所做的动作为消费者（consumer）在所提供的的 pool 资源下 (或根据所提供的 products 匹配一个有所有这些 products 的 pool) 生成一个 entitlement，并将该entitlement 赋予 consumer。
+
+## candlepin 里用户模型的实现
+* 在 candlepin 中有四个关于用户模型的表：
+    * cp_user：用户
+    * cp_role：不是 角色，相当于一个 用户模板
+    * cp_role_users：关联 用户 和 用户模板
+    * cp_permission：关联 用户模板， owner 和 权限类型（可理解为角色）和 访问级别（access_level）
+* 在 candlepin 中有两个概念：access level（访问级别） 和 permission type（权限类型），这在 cp_permission 表中有体现，代表了用户模板关联了某个 权限类型 和某种 访问级别
+    * 访问级别 从小到大分为 NONE(0)，READ_ONLY(1)，CREATE(2)，ALL(3)。如果用户有对某资源的某一级访问权限，则他有对该资源有所有低于该访问级别的权限。
+    * 权限类型 指的是能对某一 owner 下的哪些子资源（如 consumer，subsription，也可以是owner）做操作，access level 定义能对这些资源做什么操作
+* 这样的话，用户，角色，权限模型在 candlepin 中的实现为：cp_user表（最终用户） <--> cp_role表（用户模板） <--> cp_permissions表(permission_type + access_level 定义了角色） <--> owner（范围）。
+* 例：实现 kitty 用户只能能够查看 owner “owner1” 的 pool 信息
+    * 创建 kitty 用户
+    * 创建 owner1PoolViewer 用户模板
+    * 关联 kitty 用户与 owner1PoolViewer
+    * 确保 owner1 以存在
+    * 添加一 permission，内容为 owner=owner1，permission_type=OWNER_POOLS（OWNER_POOLS 只允许对某一 owner 的 pool 或 subscription 资源做操作），role=owner1PoolViewer，access_level=READ_ONLY
+* 如果创建的用户表 cp_user 中 superadmin 为 true，则上面的验证过程失效，直接允许
