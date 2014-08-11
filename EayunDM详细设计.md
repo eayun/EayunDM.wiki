@@ -232,40 +232,31 @@
     [SYSTEM_ID]代表整个系统，产生的效果就是该用户能在全局范围内新建用户。
 
 ## candlepin 里用户模型的实现
-* 在 candlepin 中有四个关于用户模型的表：
-    * cp_user：用户
-    * cp_role：不是 角色，相当于一个 用户模板
-    * cp_role_users：关联 用户 和 用户模板
-    * cp_permission：关联 用户模板， owner 和 权限类型（可理解为角色）和 访问级别（access_level）
-* 在 candlepin 中有两个概念：access level（访问级别） 和 permission type（权限类型），这在 cp_permission 表中有体现，代表了用户模板关联了某个 权限类型 和某种 访问级别
-    * 访问级别 从小到大分为 NONE(0)，READ_ONLY(1)，CREATE(2)，ALL(3)。如果用户有对某资源的某一级访问权限，则他有对该资源有所有低于该访问级别的权限。
-    * 权限类型 指的是能对某一 owner 下的哪些子资源（如 consumer，subsription，也可以是owner）做操作，access level 定义能对这些资源做什么操作
-* 这样的话，用户，角色，权限模型在 candlepin 中的实现为：cp_user表（最终用户） <--> cp_role表（用户模板） <--> cp_permissions表(permission_type + access_level 定义了角色） <--> owner（范围）。
-* 例：实现 kitty 用户只能能够查看 owner “owner1” 的 pool 信息
-    * 创建 kitty 用户
-    * 创建 owner1PoolViewer 用户模板
-    * 关联 kitty 用户与 owner1PoolViewer
-    * 确保 owner1 以存在
-    * 添加一 permission，内容为 owner=owner1，permission_type=OWNER_POOLS（OWNER_POOLS 只允许对某一 owner 的 pool 或 subscription 资源做操作），role=owner1PoolViewer，access_level=READ_ONLY
-* 如果创建的用户表 cp_user 中 superadmin 为 true，则上面的验证过程失效，直接允许
+* 见 [candlepin_code_analysis](https://github.com/eayun/EayunDM/wiki/candlepin_code_analysis#candlepin-%E9%87%8C%E7%94%A8%E6%88%B7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AE%9E%E7%8E%B0)
 
-## 业务逻辑
+## DM 与 candlepin 的基本交互细节
 * 基本流程(最小化调用 API 的请求数据)
     * 产品经理创建 product：
 
-          '''POST /products {"name":"randomProduct","attributes":[]}'''
+          ```POST /products {"name":"randomProduct","multiplier":"1","attributes":[]}```
+          multiplier 在创建 pool 时需要
     * 商务经理创建 owner：
 
-          '''POST /owners {"key":"randomOwner","displayName":"randomName"}'''
+          ```POST /owners {"key":"randomOwner","displayName":"randomName"}```
     * 商务经理为owner创建product的subscription：
 
-          '''POST /owners/randomOwner/subscriptions {"product":{"id":"1407413186647"},"quantity":"-1","startDate": "2014-07-15","endDate": "2014-12-31"}'''
+          ```POST /owners/randomOwner/subscriptions {"product":{"id":"1407413186647"},"quantity":"-1","startDate": "2014-07-15","endDate": "2014-12-31"}```
     * 实施工程师创建 consumer
 
-          '''POST /consumers?owner=randomOwner {"name":"randomConsumer","type":"system","facts":{}}'''
+          ```POST /consumers?owner=randomOwner {"name":"randomConsumer","type":"system","facts":{}}```
+    * DM 刷新 subscription（创建 subscription 的 pool）
+
+          ```PUT /owners/randomOwner/subscriptions```
     * 消费 subscription
 
-          '''POST '''
+          ```POST /consumers/[randomConsumer_uuid]/entitlements?pool=[the_created_pool_id]```
+
+## 业务逻辑
 * 设计的 UI 暂只关注内容，不关注样式，而且会经常改动
 * 系统中最初将有 6 种角色：产品经理，商务经理，技术支持，实施工程师，研发部，超级用户
     * 产品经理可操作项
