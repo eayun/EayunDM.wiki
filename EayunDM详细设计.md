@@ -234,7 +234,7 @@
 ## candlepin 里用户模型的实现
 * 见 [candlepin_code_analysis](https://github.com/eayun/EayunDM/wiki/candlepin_code_analysis#candlepin-%E9%87%8C%E7%94%A8%E6%88%B7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AE%9E%E7%8E%B0)
 
-## DM 与 candlepin 的基本交互细节
+## DM 的设计细节
 * 基本流程(最小化调用 API 的请求数据)
     * 产品经理创建 product：
 
@@ -261,8 +261,56 @@
 
           可以另指定 quntity 参数来一次性消费多少 quantity
     * 另 rhsmcertd 需要定时从 candlepin 获取 entitlements 来获得最新的 entitlement 列表，这样清除 entitlement 机制才能生效
-* 用户实现：
-    * //TODO
+* 用户模型实现： 由于 candlepin 的用户角色是限制在 owner 层面，而且用户角色写死在了 java 代码里，已实现的角色粒度太粗，还不能满足我们的要求，且以后需要改的话很不灵活，所以需要 DM 自己实现一套用户权限机制。
+    * 向 actions 表中添加如下
+
+      |id|name|desc|
+      ---|---|---
+      |1|read consumer|right to read consumer|
+      |2|write consumer|right to write consumer|
+      |3|read owner|right to read owner|
+      |4|write owner|right to write owner|
+      |5|read entitlement|right to read entitlement|
+      |6|write entitlement|right to write entitlement|
+      |7|read user|right to read user|
+      |8|write user|right to write user|
+      |9|read product|right to read product|
+      |10|write product|right to write product|
+      |11|read subscription|right to read subscription|
+      |12|write subscription|right to write subscription|
+      |13|update pool|right to update a subscription pool|
+    * 向 roles 表中添加如下
+
+      |id|name|desc|
+      ---|---|---
+      |1|superuser|rw everything|
+      |2|reporter|read everything|
+      |3|product manager|rw product|
+      |4|user manager|rw user|
+      |5|business manager|rw owner and subscription & read product|
+      |6|technical support|read user,owner,subscription,product,consumer & write consumer|
+      |7|end user|read user,owner,product,subscription,consumer & write consumer & update subscription pool|
+    * 向 roles_actions 表中添加如下(action_id 的内容写在一起了，是否得考虑 role 的继承？)
+
+      |role_id|action_id|
+      ---|---
+      |1|for id in actions|
+      |2|1,3,5,7,9,11|
+      |3|9,10|
+      |4|7,8|
+      |5|3,4,9,11,12|
+      |6|1,2,3,7,9,11|
+      |7|1,2,3,7,9,11,13|
+    * 假定在 permissions 表中，resource_id 的 uuid 值为全 0 时代表 system
+* 判断权限
+    * 输入：
+        * 所要操作的对象 resource_id（owner，consumer，etc）
+        * 操作类型 action(id)（read xxx，write xxx，update pool，etc）
+        * 登录的用户 user(id)
+    * 判断：
+        * 从 permissions 表中查找 user（user_id） 在对象（resource_id）上的所有 role（role_id），并遍历
+        * 根据 roles_actions 表，如果找到某一 role 中包含 输入的 action，则允许操作
+        * 如果在所有的 role 中都找不到，则不允许操作
 
 ## 业务逻辑
 * 设计的 UI 暂只关注内容，不关注样式，而且会经常改动
