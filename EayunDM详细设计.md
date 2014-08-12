@@ -239,22 +239,30 @@
     * 产品经理创建 product：
 
           ```POST /products {"name":"randomProduct","multiplier":"1","attributes":[]}```
-          multiplier 在创建 pool 时需要
+
+          multiplier 在创建 pool 时需要，会将该值与 subscription 的 quantity 相乘作为 pool 的 quantity
     * 商务经理创建 owner：
 
           ```POST /owners {"key":"randomOwner","displayName":"randomName"}```
     * 商务经理为owner创建product的subscription：
 
           ```POST /owners/randomOwner/subscriptions {"product":{"id":"1407413186647"},"quantity":"-1","startDate": "2014-07-15","endDate": "2014-12-31"}```
+
+          quantity 为 0 或 -1 时为无限量
     * 实施工程师创建 consumer
 
           ```POST /consumers?owner=randomOwner {"name":"randomConsumer","type":"system","facts":{}}```
-    * DM 刷新 subscription（创建 subscription 的 pool）
+    * DM 需定时刷新 subscription（1.首次时创建 subscription 的 pool  2.检测 pool 的 consumed 是否超过 quantity，如果超过的话，candlepin 会默认从最新的 entitlement 开始清除，直到不超过为止）
 
           ```PUT /owners/randomOwner/subscriptions```
     * 消费 subscription
 
           ```POST /consumers/[randomConsumer_uuid]/entitlements?pool=[the_created_pool_id]```
+
+          可以另指定 quntity 参数来一次性消费多少 quantity
+    * 另 rhsmcertd 需要定时从 candlepin 获取 entitlements 来获得最新的 entitlement 列表，这样清除 entitlement 机制才能生效
+* 用户实现：
+    * //TODO
 
 ## 业务逻辑
 * 设计的 UI 暂只关注内容，不关注样式，而且会经常改动
