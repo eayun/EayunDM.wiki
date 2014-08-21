@@ -222,7 +222,7 @@
       |[OPERATION_ID]|manage all users|permission to manage all users|manage|user|
       ---|---|---|---|---
     代表了管理用户这个操作
-    * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_actions 表添加一行数据：
+    * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_operations 表添加一行数据：
 
       |[ROLE_ID]|[OPERATION_ID]|
       ---|---
@@ -263,7 +263,7 @@
           可以另指定 quntity 参数来一次性消费多少 quantity
     * 另 rhsmcertd 需要定时从 candlepin 获取 entitlements 来获得最新的 entitlement 列表，这样清除 entitlement 机制才能生效
 * 用户模型实现： 由于 candlepin 的用户角色是限制在 owner 层面，而且用户角色写死在了 java 代码里，已实现的角色粒度太粗，还不能满足我们的要求，且以后需要改的话很不灵活，所以需要 DM 自己实现一套用户权限机制。
-    * 向 actions 表中添加如下
+    * 向 operations 表中添加如下
 
       |id|name|desc|
       ---|---|---
