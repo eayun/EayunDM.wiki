@@ -196,40 +196,40 @@
     * 由于采用了 [cancan](https://github.com/ryanb/cancan) 框架，用户的授权是通过指定对某一 controller 的 某一 action 有访问权限来实现的，所以可将此信息保存在 operations 表下
     * users 表：包括了用户的信息，由 rails 的 devise 生成
 
-    |id|email|encrypted_password|
-    ---|---|---
+      |id|email|encrypted_password|
+      ---|---|---
     * roles 表：包括了系统内所有的角色
 
-    |id|name|desc|
-    ---|---|---
+      |id|name|desc|
+      ---|---|---
     * operations 表：定义了系统中所有对某资源（controller）的操作方式
 
-    |id|name|desc|action_name|resource_class|
-    ---|---|---|---|---
-    ||||所允许的对应 controller 的 action，如 index|所允许的 rails 的 controller，如 UsersController|
+      |id|name|desc|action_name|resource_class|
+      ---|---|---|---|---
+      ||||所允许的对应 controller 的 action，如 index|所允许的 rails 的 controller，如 UsersController|
     * roles_actions 表：描述了什么角色能够允许什么样的操作
 
-    |role_id|action_id|
-    ---|---
+      |role_id|action_id|
+      ---|---
     * permissions 表：定义了给什么用户分配什么角色
 
-    |id|role_id|user_id|
-    ---|---|---
+      |id|role_id|user_id|
+      ---|---|---
 
 * 示例：需要一个用户，该用户有管理用户的权限
     * 首先需要在 operations 表里添加一行数据，如
 
-    |[ACTION_ID]|manage all users|permission to manage all users|manage|user|
-    ---|---|---
+      |[ACTION_ID]|manage all users|permission to manage all users|manage|user|
+      ---|---|---|---|---
     代表了管理用户这个操作
     * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_actions 表添加一行数据：
 
-    |[ROLE_ID]|[ACTION_ID]|
-    ---|---
+      |[ROLE_ID]|[ACTION_ID]|
+      ---|---
     * 然后将该角色与某一用户相关联（前提是该用户 USER_ID 已存在），通过向 permissions 表添加一行数据：
 
-    |[GUID]|[ROLE_ID]|[USER_ID]|
-    ---|---|---|---
+      |[GUID]|[ROLE_ID]|[USER_ID]|
+      ---|---|---
     * 这样，该用户就有权限进行其所关联的 role 所关联的 operation 所保存的操作了
 
 ## candlepin 里用户模型的实现
@@ -267,8 +267,8 @@
 
       |id|name|desc|
       ---|---|---
-      |1|manage all resources||manage|all|
-      |2|manage all users||manage|user|
+      |1|manage all resources|能请求rails中所有 controller 的所有 action|manage|all|
+      |2|manage all users|能请求rails中 UserController 的所有 action|manage|user|
       |3|list all resources||list|all|
       |4|show all resources||show|all|
     * 向 roles 表中添加如下
@@ -287,14 +287,7 @@
       |3|3|
       |3|4|
 * 判断权限
-    * 输入：
-        * 所要操作的对象 resource_id（owner，consumer，etc）
-        * 操作类型 action(id)（read xxx，write xxx，update pool，etc）
-        * 登录的用户 user(id)
-    * 判断：
-        * 从 permissions 表中查找 user（user_id） 在对象（resource_id）上的所有 role（role_id），并遍历
-        * 根据 roles_actions 表，如果找到某一 role 中包含 输入的 action，则允许操作
-        * 如果在所有的 role 中都找不到，则不允许操作
+    * caccan 搞定
 
 ## 业务逻辑
 * 设计的 UI 暂只关注内容，不关注样式，而且会经常改动
