@@ -286,6 +286,13 @@
       |2|2|
       |3|3|
       |3|4|
+    * 向 users 表中添加一 admin 用户
+
+      |1|admin@internal.com|abcd1234|
+    * 向 permissions 表中为 admin 添加 superuser 角色
+
+      |1|1|1|
+    * 这样可确保系统在初始状态下能有一个用户管理所有资源
 * 判断权限
     * caccan 搞定
 
