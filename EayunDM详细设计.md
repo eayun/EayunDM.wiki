@@ -207,9 +207,9 @@
       |id|name|desc|action_name|resource_class|
       ---|---|---|---|---
       ||||所允许的对应 controller 的 action，如 index|所允许的 rails 的 controller，如 UsersController|
-    * roles_actions 表：描述了什么角色能够允许什么样的操作
+    * roles_operations 表：描述了什么角色能够允许什么样的操作
 
-      |role_id|action_id|
+      |role_id|operation_id|
       ---|---
     * permissions 表：定义了给什么用户分配什么角色
 
@@ -219,12 +219,12 @@
 * 示例：需要一个用户，该用户有管理用户的权限
     * 首先需要在 operations 表里添加一行数据，如
 
-      |[ACTION_ID]|manage all users|permission to manage all users|manage|user|
+      |[OPERATION_ID]|manage all users|permission to manage all users|manage|user|
       ---|---|---|---|---
     代表了管理用户这个操作
     * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_actions 表添加一行数据：
 
-      |[ROLE_ID]|[ACTION_ID]|
+      |[ROLE_ID]|[OPERATION_ID]|
       ---|---
     * 然后将该角色与某一用户相关联（前提是该用户 USER_ID 已存在），通过向 permissions 表添加一行数据：
 
@@ -278,9 +278,9 @@
       |1|superuser|rw everything|
       |2|user manager|manage all users|
       |3|reporter|read everything|
-    * 向 roles_actions 表中添加如下(action_id 的内容写在一起了，是否得考虑 role 的继承？)
+    * 向 roles_operations 表中添加如下(action_id 的内容写在一起了，是否得考虑 role 的继承？)
 
-      |role_id|action_id|
+      |role_id|operation_id|
       ---|---
       |1|1|
       |2|2|
@@ -288,9 +288,13 @@
       |3|4|
     * 向 users 表中添加一 admin 用户
 
+      |id|email|encrypted_password|
+      ---|---|---
       |1|admin@internal.com|abcd1234|
     * 向 permissions 表中为 admin 添加 superuser 角色
 
+      |id|role_id|user_id|
+      ---|---|---
       |1|1|1|
     * 这样可确保系统在初始状态下能有一个用户管理所有资源
 * 判断权限
