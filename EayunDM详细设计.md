@@ -192,44 +192,45 @@
 
 ## 关于用户与权限部分的详细设计
 
-* 数据库结构如下：（设计参考了 ovirt 的用户权限的数据库设计思想）
-    * users 表：包括了用户的信息
+* 数据库结构如下：
+    * 由于采用了 [cancan](https://github.com/ryanb/cancan) 框架，用户的授权是通过指定对某一 controller 的 某一 action 有访问权限来实现的，所以可将此信息保存在 operations 表下
+    * users 表：包括了用户的信息，由 rails 的 devise 生成
 
-    |id|username|email|password|
-    ---|---|---|---
+    |id|email|encrypted_password|
+    ---|---|---
     * roles 表：包括了系统内所有的角色
 
     |id|name|desc|
     ---|---|---
-    * actions 表：定义了系统中所有的操作
+    * operations 表：定义了系统中所有对某资源（controller）的操作方式
 
-    |id|name|desc|
-    ---|---|---
+    |id|name|desc|action_name|resource_class|
+    ---|---|---|---|---
+    ||||所允许的对应 controller 的 action，如 index|所允许的 rails 的 controller，如 UsersController|
     * roles_actions 表：描述了什么角色能够允许什么样的操作
 
     |role_id|action_id|
     ---|---
-    * permissions 表：定义了给什么用户在什么资源下分配什么角色
+    * permissions 表：定义了给什么用户分配什么角色
 
-    |id|role_id|user_id|resource_id|
-    ---|---|---|---
-    ||||代表了各种资源的id，如 consumer，owner，product|
-
-* 示例：需要一个用户，该用户有新建用户的权限
-    * 首先需要在 actions 表里添加一行数据，如
-
-    |[ACTION_ID]|CREATE_USER|action to create a new user|
+    |id|role_id|user_id|
     ---|---|---
-    代表了新建用户这个操作
+
+* 示例：需要一个用户，该用户有管理用户的权限
+    * 首先需要在 operations 表里添加一行数据，如
+
+    |[ACTION_ID]|manage all users|permission to manage all users|manage|user|
+    ---|---|---
+    代表了管理用户这个操作
     * 然后将这个操作与某一角色相关联（前提是该角色 ROLE_ID 已存在），通过向 roles_actions 表添加一行数据：
 
     |[ROLE_ID]|[ACTION_ID]|
     ---|---
     * 然后将该角色与某一用户相关联（前提是该用户 USER_ID 已存在），通过向 permissions 表添加一行数据：
 
-    |[GUID]|[ROLE_ID]|[USER_ID]|[SYSTEM_ID]|
+    |[GUID]|[ROLE_ID]|[USER_ID]|
     ---|---|---|---
-    [SYSTEM_ID]代表整个系统，产生的效果就是该用户能在全局范围内新建用户。
+    * 这样，该用户就有权限进行其所关联的 role 所关联的 operation 所保存的操作了
 
 ## candlepin 里用户模型的实现
 * 见 [candlepin_code_analysis](https://github.com/eayun/EayunDM/wiki/candlepin_code_analysis#candlepin-%E9%87%8C%E7%94%A8%E6%88%B7%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AE%9E%E7%8E%B0)
@@ -266,42 +267,25 @@
 
       |id|name|desc|
       ---|---|---
-      |1|read consumer|right to read consumer|
-      |2|write consumer|right to write consumer|
-      |3|read owner|right to read owner|
-      |4|write owner|right to write owner|
-      |5|read entitlement|right to read entitlement|
-      |6|write entitlement|right to write entitlement|
-      |7|read user|right to read user|
-      |8|write user|right to write user|
-      |9|read product|right to read product|
-      |10|write product|right to write product|
-      |11|read subscription|right to read subscription|
-      |12|write subscription|right to write subscription|
-      |13|update pool|right to update a subscription pool|
+      |1|manage all resources||manage|all|
+      |2|manage all users||manage|user|
+      |3|list all resources||list|all|
+      |4|show all resources||show|all|
     * 向 roles 表中添加如下
 
       |id|name|desc|
       ---|---|---
       |1|superuser|rw everything|
-      |2|reporter|read everything|
-      |3|product manager|rw product|
-      |4|user manager|rw user|
-      |5|business manager|rw owner and subscription & read product|
-      |6|technical support|read user,owner,subscription,product,consumer & write consumer|
-      |7|end user|read user,owner,product,subscription,consumer & write consumer & update subscription pool|
+      |2|user manager|manage all users|
+      |3|reporter|read everything|
     * 向 roles_actions 表中添加如下(action_id 的内容写在一起了，是否得考虑 role 的继承？)
 
       |role_id|action_id|
       ---|---
-      |1|for id in actions|
-      |2|1,3,5,7,9,11|
-      |3|9,10|
-      |4|7,8|
-      |5|3,4,9,11,12|
-      |6|1,2,3,7,9,11|
-      |7|1,2,3,7,9,11,13|
-    * 假定在 permissions 表中，resource_id 的 uuid 值为全 0 时代表 system
+      |1|1|
+      |2|2|
+      |3|3|
+      |3|4|
 * 判断权限
     * 输入：
         * 所要操作的对象 resource_id（owner，consumer，etc）
