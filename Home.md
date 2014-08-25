@@ -5,6 +5,10 @@ Welcome to the eayunDM wiki!
 * [[ EayunDM原型设计 ]]
 * [[ EayunDM详细设计 ]]
 
+## 测试
+* [[ EayunDM测试用例 ]]
+* [[ EayunDM测试计划 ]]
+
 ## Pulp
 * [[ Pulp 特性： Protected Repos ]]
 
