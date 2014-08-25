@@ -2,9 +2,9 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
 ### 一、安装
 ##### （1）配置YUM源
 * CentOS源（可挂载本地iso镜像到系统中或使用网络上的源）
-* epel-rhsm源：
+* subscription-manager源：
 
-   `# wget -O /etc/yum.repos.d/epel-rhsm.repo http://repos.fedorapeople.org/repos/candlepin/subscription-manager/epel-subscription-manager.repo`
+   `# wget -O /etc/yum.repos.d/epel-rhsm.repo http://192.168.2.194/repo/eayun-sm.repo`
 
 ##### （2）安装软件包
 * `# yum -y install subscription-manager`
