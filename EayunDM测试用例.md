@@ -18,6 +18,24 @@
 
 * 以上是创建用户的过程，修改相关信息的测试与创建类似，就不再赘述。
 
+## 产品经理
+产品经理的任务是创建product
+
+* 创建product
+    |编号|测试目的|测试步骤|预期结果|
+    ---|---|---|---
+    |1|创建product|<ol><li>点击product标签中的new product</li><li>填写name，multiplier，url，点击create</li></ol>|<ol><li>创建成功，侧栏中显示新建的product的name</li></ol><br />非愉快路径：<ol><li>name为空，创建不成功，应有相应的提示</li><li>multiplier允许为空，不填则取默认值1</li><li>url。。。</li></ol>
+    |2|删除product|||
+
+* 创建content
+
+* 给product附加content
+
+    |编号|测试目的|测试步骤|预期结果|
+    ---|---|---|---
+    |1|给product附加content|<ol><li>点击product标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>在Attach content的下拉列表中选择附加的content，点击attach</li></ol>|<ol><li>附加content成功，在页面列表中显示附加后的相关信息</li><li>Attach content的下拉列表中应该不出现已经被附加的content（为了避免被重复附加）</li></ol><br />非愉快路径：<ol><li>Attach content的下拉列表中为空时，点击附加，则附加不成功，应有相关提示（或可附加的content列表为空时，则不出现attach content的功能）</li></ol>|
+    |2|分离content|<ol><li>点击product标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>点击列表中的detach图标，弹框提示后点击确定</li></ol>|<ol><li>分离成功，该content在列表中显示</li><li>在Attach content的下拉列表中重新出现该content（如果原本没有attach content的功能显示，则此时应该显示attach content的功能）</li><li>弹框提示时，用户选择取消，则detach操作取消，不做任何操作</li></ol>|
+
 ## 商务经理
 商务经理主要负责创建owner，并为owner创建product的subscription。能够执行该操作的前提是：product已经创建好，即存在至少一个product。
 * 创建owner
