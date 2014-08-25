@@ -22,6 +22,7 @@
 产品经理的任务是创建product
 
 * 创建product
+
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
     |1|创建product|<ol><li>点击product标签中的new product</li><li>填写name，multiplier，url，点击create</li></ol>|<ol><li>创建成功，侧栏中显示新建的product的name</li></ol><br />非愉快路径：<ol><li>name为空，创建不成功，应有相应的提示</li><li>multiplier允许为空，不填则取默认值1</li><li>url。。。</li></ol>
