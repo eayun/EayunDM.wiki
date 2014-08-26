@@ -63,7 +63,7 @@
     |2|删除subscription|||
 
 
-## 数据同步问题
+## EayunDM客户端
 与其说是数据同步，倒不如说是subscription-manager的使用。与EayunDM结合来使用，流程如下：
 * 1. 通过EayunDM新建一个owner
 * 2. 为这个owner创建一个订阅，即subscription（前提是产品经理已经创建了产品，能够订阅）
