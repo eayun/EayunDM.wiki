@@ -17,6 +17,15 @@
     |5|为用户赋予角色|<ol><li>点击user management标签中的User，点击需要赋予的用户的email</li><li>进入User details页面，点击Add permission，在role的下拉列表中选择需要赋予的用户角色，点击New permission按钮</li></ol>|<ol><li>赋予角色成功</li><li>页面转回User details页面，显示新赋予的角色</li></ol><br />非愉快路径：<ol><li>所选择的角色已经被赋予给该用户（其实如果已经被赋予，这个角色就不应该列在下拉列表里），应有提示，让用户重新选择</li></ol>|
 
 * 以上是创建用户的过程，修改相关信息的测试与创建类似，就不再赘述。
+* 操作、角色、用户的删除：操作、角色、用户这三个对象只是通过关联，来使得某个用户具有某些权限，所以，它们的删除应该是相互独立的，即：删除其中的某一个对象，其他对象都不应该被删除。而操作、角色、用户之间的相互关联也是可以独立删除的。
+    
+    |编号|测试目的|测试步骤|预期结果|
+    ---|---|---|---
+    |1|删除users|<ol><li>点击User management标签下的users</li><li>在侧栏点击某个需要删除的owner，在显示信息处点击Delete this user</li></ol>|<ol><li>owner成功删除，在侧栏中不再显示用户的名称（邮箱）</li><li>在User management的roles和operations的标签中，原本该owner所关联的roles和operations依旧存在</li></ol>|
+    |2|取消关联roles到users中|<ol><li>点击User management标签下的user</li><li>在侧栏中点击某个需要与roles取消关联的user，在显示信息处的permissions列表中，点击需要取消关联的roles后的delete按钮</li></ol>|<ol><li>取消关联成功，user的permission列表中不再显示该角色</li><li>该user不再具有这个roles的权限</li><li>在User management的roles标签中，该角色依旧存在于侧栏中，意味着它没有被删除</li></ol>|
+    |3|删除roles|<ol><li>点击User management标签下的roles</li><li>在侧栏点击某个需要删除的roles，在显示信息处点击Delete this role</li></ol>|<ol><li>该role成功被删除，在侧栏中不再显示该角色</li><li>关联了该role的用户的permission列表中不再显示该role，即不再具有该role的权限</li><li>在User management的operations的标签中，原本与该roles关联的operations依旧存在</li></ol>|
+    |4|取消关联operations到roles中|<ol><li>点击User management标签下的roles</li><li>在侧栏中点击某个需要与operation取消关联的roles，在显示信息处的Included operations列表中，点击需要取消关联的operations后的delete按钮</li></ol>|<ol><li>取消关联成功，roles的Included operations列表中不再显示该操作</li><li>包含这个角色的用户不再具有该操作的权限</li><li>在User management的operations标签中，该操作依旧存在于侧栏中，意味着它没有被删除</li></ol>|
+    |5|删除operations|<ol><li>点击User management标签下的operations</li><li>在侧栏中点击需要删除的operations，在显示信息处点击Delete this operation</li></ol>|<ol><li>该operation被删除成功，在侧栏中不再显示该操作</li><li>关联了该operation的角色的Included operations列表中不再显示该operation，即不再具有进行该操作的权限</li></ol>|
 
 ## 产品经理
 产品经理的任务是创建product
