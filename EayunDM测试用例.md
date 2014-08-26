@@ -63,3 +63,23 @@
     |2|删除subscription|||
 
 
+## 数据同步问题
+与其说是数据同步，倒不如说是subscription-manager的使用。与EayunDM结合来使用，流程如下：
+* 1. 通过EayunDM新建一个owner
+* 2. 为这个owner创建一个订阅，即subscription（前提是产品经理已经创建了产品，能够订阅）
+* 3. 使用subscription-manager注册这个owner，使用几台台客户机来注册这个owner，就相当于这个owner有几个consumer
+* 4. 列出这个owner可用的所有订阅
+* 5. 为客户机（即该consumer）附加一个订阅（通过列出可用订阅的pool的id来附加）
+* 6. 附加成功，相当于消费一个entitlement
+
+根据这个流程，测试用例如下：
+
+|编号|测试目的|测试步骤|预期结果|
+---|---|---|---
+|1|创建owner|上面已有相关测试用例||
+|2|创建subscription|上面已有相关测试用例||
+|3|为owner注册|在安装了subscription-manager的客户机上执行该命令：subscription-manager register --org=nonono --username=nonono|<ol><li>提示已使用$ID注册该系统</li><li>在EayunDM的owners标签中，nonono这个owner的consumer标签下列出一个consumer，该consumer就是这个客户机</li><li>由于当前未附加订阅（或者说未消费订阅），entitlementCount的值为0</li><li>点击EayunDM中的详情，可以看到这个客户机的CPU信息、系统信息和网络信息</li></ol>|
+|4|列出owner的可用订阅|在consumer上执行命令：subscription-manager list --available --all|<ol><li>列出为这个owner所创建的subscription的池的信息，且只列出没有被这个客户机消费过的池的信息</li><li>如果池中的quantity=0，说明已经没有可用订阅，不应该出现在列表中</li></ol>|
+|5|为客户机附加一个订阅|在consumer上执行命令：subscription-manager attach --pool=$pool_id|<ol><li>提示成功附加一个订阅：</li><li>EayunDM中owner的consumer标签中，这个consumer的entitlementCount的值增加1</li><li>执行命令subscription-manager list --available --all，不会再列出这个被消费过的订阅的信息</li></ol>|
+|6|查看subscription的信息是否正确|<ol><li>准备另一台安装了subscription-manager的客户机，注册这个owner（nonono）</li><li>执行命令subscription-manager list --available --all</li></ol>|<ol><li>能够成功注册，EayunDM中的consumer列表中多了一个consumer的信息</li><li>列出来的可用订阅中，由于被上一个consumer消费了一个entitlement，因此quantity的数值减少1</li></ol>|
+|7|当可用的subscription为0时|<ol><li>在测试环境中，可以创建一个quantity=1的订阅</li><li>为consumer1附加这个订阅</li><li>在consumer2上执行subscription-manager list --available --all</li></ol>|<ol><li>consumer1成功消费一个entitlement</li><li>consumer2列出的可用订阅中，没有这个订阅，因为quantity=0</li></ol>|
