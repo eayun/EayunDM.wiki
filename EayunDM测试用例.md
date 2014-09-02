@@ -34,21 +34,22 @@
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|创建product|<ol><li>点击product标签中的new product</li><li>填写name，multiplier，url，点击create</li></ol>|<ol><li>创建成功，侧栏中显示新建的product的name</li></ol><br />非愉快路径：<ol><li>name为空，创建不成功，应有相应的提示</li><li>multiplier允许为空，不填则取默认值1</li><li>url。。。</li></ol>
+    |1|创建product|<ol><li>点击products标签</li><li>在新建框中填写name，multiplier，url，点击create</li></ol>|<ol><li>创建成功，侧栏中显示新建的product的name</li></ol><br />非愉快路径：<ol><li>name为空，创建不成功，应有相应的提示</li><li>multiplier允许为空，不填则取默认值1</li><li>url。。。</li></ol>
     |2|删除product|||
 
 * 创建content
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|创建content|<ol><li>点击contents标签，展开new content</li><li>填写Name，Label，Contenturl，选择Type和Vendor，点击create按钮</li></ol>|<ol><li>创建content成功，new content收起，在侧栏显示新建的content的名称（Name）</li><li>在products标签中，选择某个产品，点击展开Attach content，下拉列表中可以显示刚才新建的content的名称，如果附加，能够附加成功</li></ol><br />非愉快路径：<ol><li>Name，Label中的其中一个为空，则不能成功创建，应有相关提示</li><li>Contenturl格式不正确，如：有非法字符？*#等，不能创建成功，应有相关提示</li><li>填写的Label如果是已有content的label，则不能创建成功（label应该是唯一的），应有相关提示</li><li>。。。</li></ol>|
+    |1|创建content|<ol><li>点击contents标签</li><li>在新建框中填写Name，Label，Contenturl，选择Type和Vendor，点击create按钮</li></ol>|<ol><li>创建content成功，new content收起，在侧栏显示新建的content的名称（Name）</li><li>在products标签中，选择某个产品，点击展开Attach content，下拉列表中可以显示刚才新建的content的名称，如果附加，能够附加成功</li></ol><br />非愉快路径：<ol><li>Name，Label中的其中一个为空，则不能成功创建，应有相关提示</li><li>Contenturl格式不正确，如：有非法字符？*#等，不能创建成功，应有相关提示</li><li>填写的Label如果是已有content的label，则不能创建成功（label应该是唯一的），应有相关提示</li><li>。。。</li></ol>|
+    |2|删除content|||
 
 * 给product附加content
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|给product附加content|<ol><li>点击product标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>在Attach content的下拉列表中选择附加的content，点击attach</li></ol>|<ol><li>附加content成功，在页面列表中显示附加后的相关信息</li><li>Attach content的下拉列表中应该不出现已经被附加的content（为了避免被重复附加）</li></ol><br />非愉快路径：<ol><li>Attach content的下拉列表中为空时，点击附加，则附加不成功，应有相关提示（或可附加的content列表为空时，则不出现attach content的功能）</li></ol>|
-    |2|分离content|<ol><li>点击product标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>点击列表中的detach图标，弹框提示后点击确定</li></ol>|<ol><li>分离成功，该content在列表中显示</li><li>在Attach content的下拉列表中重新出现该content（如果原本没有attach content的功能显示，则此时应该显示attach content的功能）</li><li>弹框提示时，用户选择取消，则detach操作取消，不做任何操作</li></ol>|
+    |1|给product附加content|<ol><li>点击products标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>在Attach content的下拉列表中选择附加的content，点击attach</li></ol>|<ol><li>附加content成功，在页面列表中显示附加后的相关信息</li><li>Attach content的下拉列表中应该不出现已经被附加的content（为了避免被重复附加）</li></ol><br />非愉快路径：<ol><li>Attach content的下拉列表中为空时，点击附加，则附加不成功，应有相关提示（或可附加的content列表为空时，则不出现attach content的功能）</li></ol>|
+    |2|分离content|<ol><li>点击products标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>点击列表中的detach图标，弹框提示后点击确定</li></ol>|<ol><li>分离成功，该content在列表中显示</li><li>在Attach content的下拉列表中重新出现该content（如果原本没有attach content的功能显示，则此时应该显示attach content的功能）</li><li>弹框提示时，用户选择取消，则detach操作取消，不做任何操作</li></ol>|
 
 * 产品经理的可操作项只有产品相关的操作，所以，对于产品经理来说，owner标签是不可用的。
 
@@ -58,14 +59,14 @@
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|创建owner|<ol><li>点击owner标签中的new owner</li><li>输入Key，Displayname，Contentprefix，点击create</li><ol>|<ol><li>创建成功，能再侧边栏显示新创建的owner的信息</li></ol><br />非愉快路径：<ol><li>key为空，点击create owner，不能创建成功，应有提示，等待用户输入或提供返回按钮允许用户放弃创建（其中Displayname，Contentprefix在创建时允许为空，Displayname默认与key相同，Contentprefix默认为/owner/$key/）</li><li>输入非法字符（如*?#等），不允许创建，应有相关提示</li><li>输入长度问题，超过定义长度，应该不允许继续输入，或在点击create时有相应的提示，且不能创建成功</li></ol>|
+    |1|创建owner|<ol><li>点击owners标签中</li><li>在新建框中输入Key，Displayname，Contentprefix，点击create</li><ol>|<ol><li>创建成功，能在侧栏显示新创建的owner的信息</li></ol><br />非愉快路径：<ol><li>key为空，点击create，owner不能创建成功，应有提示，等待用户输入或提供返回按钮允许用户放弃创建（其中Displayname，Contentprefix在创建时允许为空，Displayname默认与key相同，Contentprefix默认为/owner/$key/）</li><li>输入非法字符（如*?#等），不允许创建，应有相关提示</li><li>输入长度问题，超过定义长度，应该不允许继续输入，或在点击create时有相应的提示，且不能创建成功</li></ol>|
     |2|删除owner|||
 
 * 创建subscription
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|创建subscription|<ol><li>点击owner标签中的某个owner，切换到subscription标签中</li><li>点击new subscription，输入quantity，contract number，选择对应的product，validity日期，点击create</li></ol>|<ol><li>成功创建subscription， 创建成功后返回subscription的列表，显示新建的subscription</li><li>通常情况下quantity应该大于0，如果输入数字为0或-1，则表示该产品的使用为无限量</li></ol><br />非愉快路径：<ul><li>quantity:</li></ul><ol><li>quantity为空，不能创建成功，应有相应提示</li><li>quantity处填写非数字，不允许创建，必须为数字，应有相关提示</li><li>quantity填写的数字为-1以外的负数，则提示用户-1表示无限量，询问是否改为-1，否则允许创建（如果默认负数为无限量，则该测试可以通过）</li><li>quantity填写为小数，不能创建成功，应有提示</li></ol><ul><li>validity:</li></ul><ol><li>起始日期小于今天（即日期是过去时间），不允许创建（至少是今天）</li><li>结束日期小于或等于起始日期，应有相关提示，不能创建成功</li></ol>|
+    |1|创建subscription|<ol><li>点击owners标签中的某个owner，切换到subscriptions标签中</li><li>点击展开new subscription（如果当前没有subscription，则该新建框是默认展开的），输入quantity，contract number，选择对应的product，validity日期，点击create</li></ol>|<ol><li>成功创建subscription， 创建成功后返回subscription的列表，显示新建的subscription</li><li>通常情况下quantity应该大于0，如果输入数字为0或-1，则表示该产品的使用为无限量</li></ol><br />非愉快路径：<ul><li>quantity:</li></ul><ol><li>quantity为空，不能创建成功，应有相应提示</li><li>quantity处填写非数字，不允许创建，必须为数字，应有相关提示</li><li>quantity填写的数字为-1以外的负数，则提示用户-1表示无限量，询问是否改为-1，否则允许创建（如果默认负数为无限量，则该测试可以通过）</li><li>quantity填写为小数，不能创建成功，应有提示</li></ol><ul><li>validity:</li></ul><ol><li>起始日期小于今天（即日期是过去时间），不允许创建（至少是今天）</li><li>结束日期小于或等于起始日期，应有相关提示，不能创建成功</li></ol>|
     |2|删除subscription|||
 
 * 商务经理的可写入的信息包括组织用户的信息和订阅信息，测试用例如上，但是可读取的信息除了以上列出的信息外，还能读取产品信息，测试用例如下：
