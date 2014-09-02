@@ -66,6 +66,13 @@
     |1|创建subscription|<ol><li>点击owner标签中的某个owner，切换到subscription标签中</li><li>点击new subscription，输入quantity，contract number，选择对应的product，validity日期，点击create</li></ol>|<ol><li>成功创建subscription， 创建成功后返回subscription的列表，显示新建的subscription</li><li>通常情况下quantity应该大于0，如果输入数字为0或-1，则表示该产品的使用为无限量</li></ol><br />非愉快路径：<ul><li>quantity:</li></ul><ol><li>quantity为空，不能创建成功，应有相应提示</li><li>quantity处填写非数字，不允许创建，必须为数字，应有相关提示</li><li>quantity填写的数字为-1以外的负数，则提示用户-1表示无限量，询问是否改为-1，否则允许创建（如果默认负数为无限量，则该测试可以通过）</li><li>quantity填写为小数，不能创建成功，应有提示</li></ol><ul><li>validity:</li></ul><ol><li>起始日期小于今天（即日期是过去时间），不允许创建（至少是今天）</li><li>结束日期小于或等于起始日期，应有相关提示，不能创建成功</li></ol>|
     |2|删除subscription|||
 
+## 技术支持
+* 当用户出现问题时，技术支持可以查询相关信息，以做出相应的解决。
+* 技术支持可以查询owner下的consumer，包括entitlement，已安装的产品等等。
+
+    |编号|测试目的|测试步骤|预期结果|
+    ---|---|---|---
+    |1|查看consumer信息|<ol><li>点击owner标签，选择某个需要查看的owner</li><li>点击consumer标签，在列表中可以查看相关信息</li></ol>|<ol><li>可以查看consumer的id，名称，状态，已消费entitlement的数量等信息</li><li>点击详细中的按钮，可以查看该consumer的机器信息，包括已安装产品，cpu，网络信息等</li></ol>|
 
 ## EayunDM客户端
 与其说是数据同步，倒不如说是subscription-manager的使用。与EayunDM结合来使用，流程如下：
