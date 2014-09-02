@@ -50,6 +50,8 @@
     |1|给product附加content|<ol><li>点击product标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>在Attach content的下拉列表中选择附加的content，点击attach</li></ol>|<ol><li>附加content成功，在页面列表中显示附加后的相关信息</li><li>Attach content的下拉列表中应该不出现已经被附加的content（为了避免被重复附加）</li></ol><br />非愉快路径：<ol><li>Attach content的下拉列表中为空时，点击附加，则附加不成功，应有相关提示（或可附加的content列表为空时，则不出现attach content的功能）</li></ol>|
     |2|分离content|<ol><li>点击product标签，在侧栏中点击将被附加的product，切换到content标签中</li><li>点击列表中的detach图标，弹框提示后点击确定</li></ol>|<ol><li>分离成功，该content在列表中显示</li><li>在Attach content的下拉列表中重新出现该content（如果原本没有attach content的功能显示，则此时应该显示attach content的功能）</li><li>弹框提示时，用户选择取消，则detach操作取消，不做任何操作</li></ol>|
 
+* 产品经理的可操作项只有产品相关的操作，所以，对于产品经理来说，owner标签是不可用的。
+
 ## 商务经理
 商务经理主要负责创建owner，并为owner创建product的subscription。能够执行该操作的前提是：product已经创建好，即存在至少一个product。
 * 创建owner
@@ -66,15 +68,26 @@
     |1|创建subscription|<ol><li>点击owner标签中的某个owner，切换到subscription标签中</li><li>点击new subscription，输入quantity，contract number，选择对应的product，validity日期，点击create</li></ol>|<ol><li>成功创建subscription， 创建成功后返回subscription的列表，显示新建的subscription</li><li>通常情况下quantity应该大于0，如果输入数字为0或-1，则表示该产品的使用为无限量</li></ol><br />非愉快路径：<ul><li>quantity:</li></ul><ol><li>quantity为空，不能创建成功，应有相应提示</li><li>quantity处填写非数字，不允许创建，必须为数字，应有相关提示</li><li>quantity填写的数字为-1以外的负数，则提示用户-1表示无限量，询问是否改为-1，否则允许创建（如果默认负数为无限量，则该测试可以通过）</li><li>quantity填写为小数，不能创建成功，应有提示</li></ol><ul><li>validity:</li></ul><ol><li>起始日期小于今天（即日期是过去时间），不允许创建（至少是今天）</li><li>结束日期小于或等于起始日期，应有相关提示，不能创建成功</li></ol>|
     |2|删除subscription|||
 
-## 技术支持
-* 当用户出现问题时，技术支持可以查询相关信息，以做出相应的解决。
-* 技术支持可以查询owner下的consumer，包括entitlement，已安装的产品等等。
+* 商务经理的可写入的信息包括组织用户的信息和订阅信息，测试用例如上，但是可读取的信息除了以上列出的信息外，还能读取产品信息，测试用例如下：
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|查看owner信息|点击owners标签，选择某个需要查看的owner|<ol><li>owner的新建框处于不可用的状态</li><li>owner下的标签处于overview处，能够查看到这个owner的详细信息</li></ol>|
-    |2|查看subscription信息|<ol><li>点击owners标签，选择某个需要查看的owner</li><li>点击subscriptions标签</li></ol>|<ol><li>subscription的新建框处于不可用的状态</li><li>能够看到该owner下的subcription的相关信息</li><li>delete按钮处于不可用状态</li></ol>|
-    |3|查看consumer信息|<ol><li>点击owners标签，选择某个需要查看的owner</li><li>点击consumer标签</li></ol>|<ol><li>可以查看consumer的id，名称，状态，已消费entitlement的数量等信息</li><li>点击entitlementCount的详情按钮，可以查看该consumer消费了哪个entitlement</li><li>点击详细中的按钮，可以查看该consumer的机器信息，包括已安装产品，cpu，系统，网络，虚拟机等信息</li></ol>|
+    |1|商务经理查看产品信息|<ol><li>点击products标签</li><li>在侧栏选择某个需要查看的产品</li></ol>|<ol><li>product的新建框处于不可用的状态</li><li>product的标签处于overview处，能够查看该产品的信息</li><li>product标签下的content处于不可用的状态</li></ol>|
+
+* 商务经理能够查看product的信息，但是不能查看content的信息，所以顶部的content标签也处于不可用的状态。
+
+## 技术支持
+* 当用户出现问题时，技术支持可以查询相关信息，以做出相应的解决。
+* 技术支持可以查询owner下的consumer，包括entitlement，已安装的产品等等，另外，还能查看产品信息。
+
+    |编号|测试目的|测试步骤|预期结果|
+    ---|---|---|---
+    |1|查看owner信息|点击owners标签，在侧栏选择某个需要查看的owner|<ol><li>owner的新建框处于不可用的状态</li><li>owner下的标签处于overview处，能够查看到这个owner的详细信息</li></ol>|
+    |2|查看subscription信息|<ol><li>点击owners标签，在侧栏选择某个需要查看的owner</li><li>点击subscriptions标签</li></ol>|<ol><li>subscription的新建框处于不可用的状态</li><li>能够看到该owner下的subcription的相关信息</li><li>delete按钮处于不可用状态</li></ol>|
+    |3|查看consumer信息|<ol><li>点击owners标签，在侧栏选择某个需要查看的owner</li><li>点击consumer标签</li></ol>|<ol><li>可以查看consumer的id，名称，状态，已消费entitlement的数量等信息</li><li>点击entitlementCount的详情按钮，可以查看该consumer消费了哪个entitlement</li><li>点击详细中的按钮，可以查看该consumer的机器信息，包括已安装产品，cpu，系统，网络，虚拟机等信息</li></ol>|
+    |4|查看product信息|点击product标签，在侧栏选择某个需要查看的product|<ol><li>product的新建框处于不可用的状态</li><li>product下的标签处于overview处，能够查看这个product的信息</li><li>product下的content标签处于不可用的状态</li></ol>|
+
+* 技术支持不能查看content，所以顶部的content标签处于不可用的状态
     
 
 ## EayunDM客户端
