@@ -72,7 +72,10 @@
 
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
-    |1|查看consumer信息|<ol><li>点击owner标签，选择某个需要查看的owner</li><li>点击consumer标签，在列表中可以查看相关信息</li></ol>|<ol><li>可以查看consumer的id，名称，状态，已消费entitlement的数量等信息</li><li>点击详细中的按钮，可以查看该consumer的机器信息，包括已安装产品，cpu，网络信息等</li></ol>|
+    |1|查看owner信息|点击owners标签，选择某个需要查看的owner|<ol><li>owner的新建框处于不可用的状态</li><li>owner下的标签处于overview处，能够查看到这个owner的详细信息</li></ol>|
+    |2|查看subscription信息|<ol><li>点击owners标签，选择某个需要查看的owner</li><li>点击subscriptions标签</li></ol>|<ol><li>subscription的新建框处于不可用的状态</li><li>能够看到该owner下的subcription的相关信息</li><li>delete按钮处于不可用状态</li></ol>|
+    |3|查看consumer信息|<ol><li>点击owners标签，选择某个需要查看的owner</li><li>点击consumer标签</li></ol>|<ol><li>可以查看consumer的id，名称，状态，已消费entitlement的数量等信息</li><li>点击entitlementCount的详情按钮，可以查看该consumer消费了哪个entitlement</li><li>点击详细中的按钮，可以查看该consumer的机器信息，包括已安装产品，cpu，系统，网络，虚拟机等信息</li></ol>|
+    
 
 ## EayunDM客户端
 与其说是数据同步，倒不如说是subscription-manager的使用。与EayunDM结合来使用，流程如下：
