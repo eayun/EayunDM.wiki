@@ -1,0 +1,4 @@
+## 关于subscription
+由于candlepin和katello中都没有保存过期的subscription的机制，在EayunDM的第一个版本中暂时不对过期的subscription作处理，后期考虑将过期的subscription存在EayunDM中。
+
+## 关于系统边界
