@@ -35,7 +35,7 @@
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
     |1|创建product|<ol><li>点击products标签</li><li>在新建框中填写name，multiplier，url，点击create</li></ol>|<ol><li>创建成功，侧栏中显示新建的product的name</li></ol><br />非愉快路径：<ol><li>name为空，创建不成功，应有相应的提示</li><li>multiplier允许为空，不填则取默认值1</li><li>url。。。</li></ol>
-    |2|删除product|||
+    |2|删除product|<ol><li>点击products标签</li><li>在侧栏选择某个需要删除的产品，点击delete this product按钮</li></ol>|<ol><li>弹框提示是否确认删除</li><li>点击确定后，该产品删除</li><li>。。。</li></ol>|
 
 * 创建content
 
@@ -92,9 +92,9 @@
     
 
 ## EayunDM客户端
-与其说是数据同步，倒不如说是subscription-manager的使用。与EayunDM结合来使用，流程如下：
-* 1. 通过EayunDM新建一个owner
-* 2. 为这个owner创建一个订阅，即subscription（前提是产品经理已经创建了产品，能够订阅）
+EayunDM的客户端，实际上就是subscription-manager。该客户端的使用是由技术支持来完成的，与EayunDM结合来使用，流程如下：
+* 1. 通过EayunDM新建一个owner（由商务经理完成）
+* 2. 为这个owner创建一个订阅，即subscription（前提是产品经理已经创建了产品，能够订阅，该步骤由商务经理完成）
 * 3. 使用subscription-manager注册这个owner，使用几台台客户机来注册这个owner，就相当于这个owner有几个consumer
 * 4. 列出这个owner可用的所有订阅
 * 5. 为客户机（即该consumer）附加一个订阅（通过列出可用订阅的pool的id来附加）
