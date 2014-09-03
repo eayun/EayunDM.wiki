@@ -114,4 +114,10 @@ EayunDM的客户端，实际上就是subscription-manager。该客户端的使�
     |6|查看subscription的信息是否正确|<ol><li>准备另一台安装了subscription-manager的客户机，注册这个owner（nonono）</li><li>执行命令subscription-manager list --available --all</li></ol>|<ol><li>能够成功注册，EayunDM中的consumer列表中多了一个consumer的信息</li><li>列出来的可用订阅中，由于被上一个consumer消费了一个entitlement，因此subscription-manager上的可用数值减少1</li></ol>|
     |7|当可用的subscription为0时|<ol><li>在测试环境中，可以创建一个quantity=1的订阅</li><li>为consumer1附加这个订阅</li><li>在consumer2上执行subscription-manager list --available --all</li></ol>|<ol><li>consumer1成功消费一个entitlement</li><li>consumer2列出的可用订阅中，没有这个订阅，因为quantity=0</li></ol>|
 
-* 当consumer由于某些原因需要重装系统，如何再次链接到EayunDM中：
+* 当consumer由于某些原因需要重装系统，如何再次连接到EayunDM中：
+
+    |编号|测试目的|测试步骤|预期结果|
+    ---|---|---|---
+    |1|consumer重装后，再次连接到EayunDM中|<ol><li>重装consumer</li><li>按照以上步骤安装subscription-manager</li><li>使用命令subscription-manager register --consumerid=$consumerid，重新注册该consumer</li></ol>|<ol><li>注册成功</li><li>在EayunDM中会更新Last Checkin的时间</li><li>使用命令subscription-manager list --consumed，可以看到原先该consumer消费的entitlement，证明consumer已经成功重新连接</li></ol>|
+
+* 是subscription去连接candlepin，而不是candlepin去连接subscription，所以rhsmcertd服务启动了才能与EayunDM进行连接，因此重装过程中，EayunDM中的信息不会发生改变，也不会更新。
