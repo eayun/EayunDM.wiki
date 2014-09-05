@@ -60,7 +60,7 @@
     |编号|测试目的|测试步骤|预期结果|
     ---|---|---|---
     |1|创建owner|<ol><li>点击owners标签中</li><li>在新建框中输入Key，Displayname，Contentprefix，点击create</li><ol>|<ol><li>创建成功，能在侧栏显示新创建的owner的信息</li></ol><br />非愉快路径：<ol><li>key为空，点击create，owner不能创建成功，应有提示，等待用户输入或提供返回按钮允许用户放弃创建（其中Displayname，Contentprefix在创建时允许为空，Displayname默认与key相同，Contentprefix默认为/owner/$key/）</li><li>输入非法字符（如*?#等），不允许创建，应有相关提示</li><li>输入长度问题，超过定义长度，应该不允许继续输入，或在点击create时有相应的提示，且不能创建成功</li></ol>|
-    |2|删除owner（由于目前没有对owner加任何的限制，在删除owner后会将所有相关信息删除，**请务必谨慎**）|<ol><li>点击owners标签</li><li>在侧栏选择某个需要删除的owner，点击delete this owner</li></ol>|<ol><li>owner成功删除</li><li>侧栏中不再显示该owner，所以不能显示subscription和consumer的信息（实际上这些信息已经被删除）</li><li>（如果该owner注册了consumer的话）在subscription-manager使用命令subscription-manager list --available --all，提示这个组织已经被删除，不能显示相关信息</li><li>此时由于没有到刷新的时间，consumer上还注册着这个owner的信息，使用subscription-manager register命令，会提示这个系统已经被注册</li><li>使用subscription-manager unregister命令，会提示这个组织已经被删除，命令执行不成功</li><li>到了定期刷新的时间，则该consumer会自动被取消注册</li><li>如果使用命令subscription-manager clean会清除当前订阅的所有数据，此时系统可以恢复正常</li></ol>|
+    |2|删除owner（由于目前没有对owner加任何的限制，在删除owner后会将所有相关信息删除，**请务必谨慎**）|<ol><li>点击owners标签</li><li>在侧栏选择某个需要删除的owner，点击delete this owner</li></ol>|<ol><li>owner成功删除</li><li>侧栏中不再显示该owner，所以不能显示subscription和consumer的信息（实际上这些信息已经被删除）</li><li>（如果该owner注册了consumer的话）在subscription-manager使用命令subscription-manager list --available --all，提示这个组织已经被删除，不能显示相关信息</li><li>此时由于没有到刷新的时间，consumer上还注册着这个owner的信息，使用subscription-manager register命令，会提示这个系统已经被注册</li><li>使用subscription-manager unregister命令，会提示这个组织已经被删除，命令执行不成功</li><li>到了定期刷新的时间，则该consumer会自动被取消注册</li><li>如果未到刷新时间，使用命令subscription-manager clean会清除当前订阅的所有数据，此时系统可以恢复正常</li></ol>|
 
 * 创建subscription
 
