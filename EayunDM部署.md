@@ -45,7 +45,7 @@
 7. 初始化 eayundm 数据库
 
    ```
-   rake db:setup
+   bundle exec rake db:setup
    ```
 
 8. [安装 candlepin](https://github.com/eayun/EayunDM/wiki/Candlepin%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2)
