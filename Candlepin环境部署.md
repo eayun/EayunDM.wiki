@@ -7,12 +7,13 @@
 	# vi /etc/hosts
 	192.168.2.234	candlepin.eayun.com
 ###### （4）配置YUM源
-	a、centos6源（可挂载iso镜像或使用互联网上的源）
-	b、candlepin源
+        配置内网的 yum 源镜像： http://192.168.2.56/eayunVirt/misc/candlepin-el6.repo
+        或者配置互联网上的 yum 源：
+	  a、centos6源（可挂载iso镜像或使用互联网上的源）
+	  b、candlepin源
 		# wget -O /etc/yum.repos.d/epel-candlepin.repo http://repos.fedorapeople.org/repos/candlepin/candlepin/epel-candlepin.repo
-	c、epel源
+	  c、epel源
 		# rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
-        也可以配置内网的 yum 源镜像： http://192.168.2.56/eayunVirt/misc/candlepin-el6.repo
 ###### （5）安装部署PostgreSQL数据库
 	a、安装
 		# yum -y install postgresql-server postgresql
