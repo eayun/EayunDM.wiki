@@ -12,6 +12,7 @@
 		# wget -O /etc/yum.repos.d/epel-candlepin.repo http://repos.fedorapeople.org/repos/candlepin/candlepin/epel-candlepin.repo
 	c、epel源
 		# rpm -Uvh http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+        也可以配置内网的 yum 源镜像： http://192.168.2.56/eayunVirt/misc/candlepin-el6.repo
 ###### （5）安装部署PostgreSQL数据库
 	a、安装
 		# yum -y install postgresql-server postgresql
