@@ -8,6 +8,7 @@ Welcome to the eayunDM wiki!
 ## 测试
 * [[ EayunDM测试用例 ]]
 * [[ EayunDM测试计划 ]]
+* [[ EayunDM部署 ]]
 
 ## Pulp
 * [[ Pulp 特性： Protected Repos ]]
