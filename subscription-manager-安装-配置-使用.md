@@ -4,7 +4,7 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
 * CentOS源（可挂载本地iso镜像到系统中或使用网络上的源）
 * subscription-manager源：
 
-   `# wget -O /etc/yum.repos.d/epel-rhsm.repo http://192.168.2.194/repo/eayun-sm.repo`
+   `# wget -O /etc/yum.repos.d/epel-rhsm.repo http://192.168.2.56/eayunVirt/misc/subscription-manager-el7.repo`
 
 ##### （2）安装软件包
 * `# yum -y install subscription-manager`
