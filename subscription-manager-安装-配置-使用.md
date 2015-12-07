@@ -18,7 +18,7 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
           192.168.2.254	pulp.zhaochao.eayunos.eayun.com		#软件源服务器域名
 
 ##### （2）修改subscription-manager的配置文件
-* `# vi /etc/rhsm`
+* `# vi /etc/rhsm/rhsm.conf`
 
           hostname = candlepin.eayun.com						#candlepin服务器域名
           prefix = /candlepin							#candlepin服务前缀
