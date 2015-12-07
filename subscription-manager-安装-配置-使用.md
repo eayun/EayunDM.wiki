@@ -44,7 +44,7 @@ subscription-manager可以为用户提供一些程序和库，用来管理来自
 * `密码：`
 
           已经使用 ID 21f7a6d6-6656-4a84-9333-e03f937725d3 注册该系统
-
+注意：--org=[你在注册 owner 时填写的 key]
 ##### （3）列出所有可用的订阅信息
 * `# subscription-manager list --all --available`
 
