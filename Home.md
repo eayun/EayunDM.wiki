@@ -14,6 +14,7 @@ Welcome to the eayunDM wiki!
 * [[ Pulp 特性： Protected Repos ]]
 
 ## Candlepin
+* [Candlepin 分析](candlepin_analysis)
 * [Candlepin API 简单分析](candlepin_api_analysis)
 * [Candlepin 代码分析](candlepin_code_analysis)
 * [[ Candlepin 文档： 订阅限制条件 ]]
