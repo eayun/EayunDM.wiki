@@ -4,7 +4,7 @@ EayunDM可管理客户安装的 eayunos 的软件功能，以及对 license 的�
 
 下图为 EayunDM 环境的物理结构图：
 
-
+![](https://cloud.githubusercontent.com/assets/7271300/11950754/49237108-a8c6-11e5-812e-eb051c52c592.png)
 
 参考上图图，一套正常运行的 eayundm 的环境包括：
 
