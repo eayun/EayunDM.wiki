@@ -1,7 +1,6 @@
 Welcome to the eayunDM wiki!
 
 ## 需求分析
-* [[ EayunDM介绍 ]]
 * [[ EayunDM需求分析 ]]
 * [[ EayunDM原型设计 ]]
 * [[ EayunDM详细设计 ]]
@@ -13,6 +12,10 @@ Welcome to the eayunDM wiki!
 
 ## Pulp
 * [[ Pulp 特性： Protected Repos ]]
+
+## EayunDM
+* [[ EayunDM介绍 ]]
+* [[ EayunDM API 文档 ]]
 
 ## Candlepin
 * [Candlepin API 简单分析](candlepin_api_analysis)
