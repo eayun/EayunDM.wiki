@@ -5,7 +5,7 @@ Welcome to the eayunDM wiki!
 * [[ EayunDM原型设计 ]]
 * [[ EayunDM详细设计 ]]
 * [[ EayunDM介绍 ]]
-* [[ EayunDM离线用户管理 ]]
+* [[ EayunDM离线用户更新管理 ]]
 
 ## 测试
 * [[ EayunDM测试用例 ]]
