@@ -145,7 +145,7 @@
             "updated" : "2014-07-31T06:39:31.195+0000"
             }
 ###### （3）使用curl获取consumer的cert和key，并将其保存到文件中，将返回信息中的key/cert信息分别保存到key.pem/cert.pem文件中（此处为手工操作，后续需要WEB平台完成）
-* `# curl -k -u admin:admin https://server2.candlepin.eayun:8443/candlepin/consumers=12a340bc-4763-4402-9c34-019ed055852d`
+* `# curl -k -u admin:admin https://server2.candlepin.eayun:8443/candlepin/consumers/12a340bc-4763-4402-9c34-019ed055852d`
 
           返回的结果与上一步中内容相同，此处不再展示
 
